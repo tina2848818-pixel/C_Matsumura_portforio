@@ -1,0 +1,658 @@
+@charset "utf-8";
+
+/* reset------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* border: 1px solid #fb0808; */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: bottom;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ------------------ */
+/* 共通設定------------ */
+/* ------------------ */
+
+.tag-list span.tag {
+    color: #FFF;
+    padding: 1px 4px;
+    margin-right: 5px;
+    border-radius: 4px;
+    font-size: 0.8em;
+}
+
+.tag-list span.tag[data-lang="html"] {
+    background-color: #e34f26;
+}
+
+.tag-list span.tag[data-lang="css"] {
+    background-color: #26bde3;
+}
+
+.tag-list span.tag[data-lang="js"] {
+    background-color: #f0db4e;
+}
+
+.tag-list span.tag[data-lang="vc"] {
+    background-color: #36edc2;
+}
+
+.tag-list span.tag[data-lang="ps"] {
+    background-color: #31a8ff;
+    color: #333;
+}
+
+.tag-list span.tag[data-lang="ai"] {
+    background-color: #ff9a00;
+    color: #333;
+}
+
+:root {
+    --color_section: rgba(255, 255, 255, 0.2);
+    --color_button: rgba(255, 255, 255, 0.5);
+}
+
+
+section {
+    width: 80%;
+    margin: 0 auto 250px;
+    padding: 100px 0 80px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 4px;
+}
+
+section:last-of-type {
+    margin-bottom: 100px;
+}
+
+h2.sec-title {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 80px;
+
+}
+
+section .item {
+    margin: 0 auto;
+}
+
+section .item .contents .work-name {
+    font-size: 16px;
+}
+
+section .item .contents .info P,
+section .item .contents .point P {
+    font-size: 0.8em;
+}
+
+section .wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 10px;
+    padding: 0 70px;
+}
+
+section .wrapper .item a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    
+}
+
+section .item a{
+    transition: transform 0.1s ease
+}
+
+section .item a:active{
+    transform: scale(0.98);
+}
+
+/* ------------------ */
+/* メディアクエリ----- */
+/* ------------------ */
+@media(width <=834px) {
+    section {
+        width: 90%;
+        margin: 0 auto 200px;
+    }
+}
+
+@media(width <= 500px){
+section{
+    padding: 50px 0 80px;
+    margin: 0 auto 140px;
+}
+
+section .wrapper {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 8px;
+        padding: 0 12px;
+    }
+
+}
+
+
+
+
+
+
+
+
+/* ------------------ */
+/* mv------------ */
+/* ------------------ */
+body .mv {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+
+
+/* --bxslider用 */
+body .mv .bx-wrapper,
+body .mv .bx-viewport,
+body .mv .mv-slider,
+body .mv .mv-slider li {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+/* --bxslider用ここまで */
+
+
+body .mv img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+/* ------------------ */
+/* ヘッダー｜タイトル｜Gナビ */
+/* ------------------ */
+header {
+    max-width: 80%;
+    height: 100vh;
+    /* 初回表示で画面いっぱいに広げたい場合 */
+    /* padding-top: 80px; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+
+}
+
+/* タイトル部分を中央に寄せる */
+header .title {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 100px;
+    /*これで中央に寄る */
+}
+
+header .title h1 {
+    font-size: 80px;
+    margin-bottom: px;
+}
+
+header .title p {
+    font-size: 30px;
+}
+
+header .g-nav {
+    width: 100%;
+}
+
+header .g-nav ul {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    border: 1px solid #000;
+}
+
+header .g-nav ul li {
+    flex: 1 1 0;
+    min-width: 0;
+    border-right: 1px solid #000;
+}
+
+header .g-nav ul li:last-child {
+    border-right: none;
+}
+
+header .g-nav ul a {
+    display: block;
+    font-size: 18px;
+    width: 100%;
+    padding: 12px 0;
+    text-align: center;
+    color: #000;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+header .g-nav ul li a:hover {
+    background-color: var(--color_button);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ------------------ */
+/* メディアクエリ｜ヘッダー */
+/* ------------------ */
+@media(width <=834px) {
+    header {
+        max-width: 90%;
+        height: auto;
+        min-height: 100vh;
+        padding: 60px 0;
+    }
+
+    header .title {
+        margin-bottom: 40px;
+    }
+
+    header .title h1 {
+        font-size: 56px;
+    }
+
+    header .title p {
+        font-size: 22px;
+    }
+
+    header .g-nav {
+        max-width: 360px;
+    }
+
+    header .g-nav ul {
+        flex-direction: column;
+        border: none;
+    }
+
+    header .g-nav ul li {
+        flex: none;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #000;
+    }
+
+
+
+    /* header .g-nav ul li:last-child {
+        border-bottom: none;
+    } */
+
+    header .g-nav ul a {
+        padding: 20px 16px;
+    }
+}
+
+
+@media(width <= 500px){
+h2.sec-title {
+        font-size: 30px;
+        margin-bottom: 50px;
+    }
+
+      header .g-nav ul a {
+        padding: 16px 16px;
+    }
+
+}
+
+/* ------------------ */
+/* フロートメニュー｜100VH後 */
+/* ------------------ */
+
+.float-button {
+    position: fixed;
+    right: 24px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(32px);
+    transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease;
+}
+
+.float-button.burger-wrap {
+    top: 24px;
+}
+
+.float-button.top-wrap {
+    bottom: 24px;
+}
+
+.float-button.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* ハンバーガー本体（右上） */
+.burger {
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+    background-color: var(--color_section);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.burger:hover {
+    background-color: var(--color_button);
+}
+
+/* 3本ライン */
+.burger-line {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background-color: #000;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+/* 開閉時の×アニメーション */
+.burger.is-open .burger-line:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+}
+
+.burger.is-open .burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.is-open .burger-line:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ドロワーメニュー（右上ボタンの下に表示） */
+.drawer-nav {
+    position: fixed;
+    top: 84px;
+    right: 24px;
+    z-index: 950;
+    min-width: 150px;
+    max-width: calc(100vw - 48px);
+    padding: 20px 28px;
+    border-radius: 4px;
+    background-color: var(--color_section);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(20px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.drawer-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.drawer-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.drawer-nav a {
+    display: block;
+    font-size: 16px;
+    color: #000;
+    padding: 4px 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.drawer-nav a:hover {
+    opacity: 0.65;
+    transform: translateX(4px);
+}
+
+
+/* トップに戻るボタン（右下・四角枠＋山型2辺） */
+.back-to-top {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+    background-color: var(--color_section);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.back-to-top:hover {
+    background-color: var(--color_button);
+    transform: translateY(-2px);
+}
+
+.back-to-top::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #000;
+    border-right: 2px solid #000;
+    transform: translateY(2px) rotate(-45deg);
+    transition: transform 0.25s ease;
+}
+
+.back-to-top:hover::before {
+    transform: translateY(0px) rotate(-45deg);
+}
+
+
+
+
+/* ------------------ */
+/* main------------ */
+/* ------------------ */
+
+
+/* ------------------ */
+/* about------------ */
+/* ------------------ */
+@media(width <= 500px){
+section.about{
+    margin-top: 100px;
+}
+
+    section.about p{
+        font-size: 0.9em;
+    }
+}
+
+
+/* ------------------ */
+/* works ------------ */
+/* ------------------ */
+
+section.works .works-main .item {
+    margin: 0 auto 100px;
+    display: flex;
+    gap: 100px 20px;
+    align-items: flex-start;
+}
+
+section.works .works-main .item a,
+section.works .works-main .item .contents {
+    width: calc(50% - 10px);
+}
+
+/* section.works .works-main .item a {
+    padding: 0 0 0 60px;
+} */
+
+section.works .works-main .item a img {
+    display: block;
+    width: auto;
+    max-width: 80%;
+    height: auto;
+    margin-left: auto;
+
+}
+
+section.works .works-main .item .contents {
+    padding-left: 50px;
+}
+
+section.works .works-main .item .contents .work-name span {
+    display: block;
+    margin-bottom: 4px;
+}
+
+section.works .works-main .item .contents .tag-list {
+    margin-bottom: 4px;
+}
+
+
+
+/* ------------------ */
+/* メディアクエリ｜works-main */
+/* ------------------ */
+@media(width <= 834px) {
+
+    /* works-main：画像は左右中央、下に左(.work-name, .info) / 右(.point) */
+    section.works .works-main .item {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 70px;
+    }
+
+    section.works .works-main .item a {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    section.works .works-main .item a img {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    section.works .works-main .item .contents {
+        width: 100%;
+        padding-left: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    section.works .works-main .item .contents .work-title {
+        width: 180px;
+        margin-left: auto;
+        text-align: left;
+
+    }
+    section.works .works-main .item .contents .work-name{
+        font-size: 0.9em;
+    }
+
+    section.works .works-main .item .contents .point {
+        width: 50%;
+   font-size: 0.9em;
+    }
+}
+
+
+@media(width <= 500px){
+    section.works .works-main .item .contents {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    section.works .works-main .item a img{
+        width: 80%;
+    }
+
+    section.works .works-main .item .contents .work-title,
+    section.works .works-main .item .contents .point {
+        width: 60%;
+        margin: 0 auto;
+    }
+}
+
+section.works .works-main .item .contents .point{
+    margin-bottom: 40px;
+}
+
+
+/* works-sub------------ */
+
+
+
+
+
+
+
+/* ------------------ */
+/* js------------ */
+/* ------------------ */
+
+
+
+
+
+/* ------------------ */
+/* bn------------ */
+/* ------------------ */
+
+section.bn .bn-wrapper .item a img {
+    object-fit: contain;
+    width: 100%;
+    aspect-ratio: 1/1;
+}
+
+
+
+
+
+
+/* ------------------ */
+/* footer------------ */
+/* ------------------ */
+footer {
+    text-align: center;
+    padding: 40px 0;
+}
