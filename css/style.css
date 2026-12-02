@@ -152,10 +152,6 @@ section .wrapper {
 
 
 
-
-
-
-
 /* ------------------ */
 /* mv------------ */
 /* ------------------ */
@@ -491,6 +487,31 @@ h2.sec-title {
 /* ------------------ */
 /* about------------ */
 /* ------------------ */
+section.about {
+padding: 100px 30px 80px;
+}
+
+section.about h2{
+    margin-bottom: 30px;
+}
+section.about p{
+    margin-bottom: 50px;
+}
+
+section.about dl{
+    display: grid;
+    grid-template-columns: max-content auto;
+    gap: 30px 32px; 
+    align-items: baseline;
+    width: fit-content;
+    max-width: 100%; 
+    margin: 0 auto;
+}
+
+section.about dl dt .br-500{
+    display: none;
+}
+
 @media(width <= 500px){
 section.about{
     margin-top: 100px;
@@ -499,6 +520,11 @@ section.about{
     section.about p{
         font-size: 0.9em;
     }
+
+    section.about dl dt .br-500{
+        display: block;
+    }
+
 }
 
 
